@@ -180,7 +180,7 @@ button{cursor:pointer;font-weight:600;border:none;border-radius:10px;display:fle
    submit.disabled=true;submit.querySelector('span').textContent='Opening…';note.textContent='';
    let key,book;
    try{
-     const bytes=await read('book.bin?v=3c9625991571b7d9');
+     const bytes=await read('book.bin?v=63e05bf5e23074a3');
      const material=await crypto.subtle.importKey('raw',utf8.encode(code),'PBKDF2',false,['deriveKey']);
      key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:bytes.slice(0,16),iterations:600000,hash:'SHA-256'},material,{name:'AES-GCM',length:256},false,['decrypt']);
      const plain=await decrypt(key,bytes.subarray(16),'family-book-v1');
